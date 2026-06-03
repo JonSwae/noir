@@ -1,0 +1,17 @@
+{
+  "name": "noir",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Noir - local chart analysis and projection engine",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm --workspace noir-client run dev",
+    "build": "npm --workspace noir-client run build",
+    "preview": "npm --workspace noir-client run preview",
+    "start": "npm --workspace noir-client run preview"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
