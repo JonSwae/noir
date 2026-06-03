@@ -339,7 +339,14 @@ function toBrowserFetchUrl(url) {
     return url;
   }
 
+  const proxyHosts = new Set([
+    "query1.finance.yahoo.com",
+    "api.coingecko.com",
+    "api.dexscreener.com",
+    "api.geckoterminal.com"
+  ]);
   const localHost = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+
   if (localHost && parsed.hostname === "query1.finance.yahoo.com") {
     return `/yahoo-finance${parsed.pathname}${parsed.search}`;
   }
@@ -351,6 +358,10 @@ function toBrowserFetchUrl(url) {
   }
   if (localHost && parsed.hostname === "api.geckoterminal.com") {
     return `/geckoterminal${parsed.pathname}${parsed.search}`;
+  }
+
+  if (proxyHosts.has(parsed.hostname)) {
+    return `/api/market-proxy?url=${encodeURIComponent(parsed.href)}`;
   }
 
   return url;
